@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Web Developer</title>
+    <style>
+        /* CSS styles for the portfolio */
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: Arial;
+        }
+         header {
+                    background-color: green;
+                    color: #fff;
+                    padding-top: 20px;
+                    padding-bottom: 20px;
+                    padding-left: 50px;
+                    padding-right: 50px;
+                }
+                a {         
+                    color: #fff;
+                    text-decoration: none; 
+                }
+                li {
+                    list-style: none;
+                }
+                .header-container {
+                    display: flex;
+
+                    
+                    justify-content: space-between;
+                    text-align: justify;
+                }
+                ul {
+                    display: flex;
+                    gap: 25px;
+                }
+
+                .logo {
+                    font-weight: bold;
+                    font-size: 25px;
+                }
+
+                .hero {
+                    background-color: yellow;
+                } 
+
+                .hero-container {
+                    display: flex;
+                }
+
+                .hero-text{
+                    flex: 1;
+                    padding:50px;
+                    
+                }
+
+                .hero-image{
+                    flex: 1;
+                }
+
+                .hero-skill {
+                    padding: 10px;
+                    color: black;
+                    font-size: 15px;
+                }
+                
+                .hero-description{
+                    margin-top: 20px;
+                }
+
+                .btn {
+                    background-color: gold;
+                    padding: 5px;
+                    color: azure;
+                    border-radius: 9px;
+                    border-style: none;
+                }
+
+                .section-title {
+                  text-align: center;
+                  padding-top: 15px;
+                  color: gray;
+                }
+
+
+                .about-content{
+                    display: flex;
+                }
+
+                .about-text{
+                    width: 50%;
+                    padding: 50px;
+                }
+
+                .skills {
+                    width: 50%;
+                    padding: 50px;
+                }
+
+                .about-text-heading{
+                    color: greenyellow;
+                }
+
+                .skill-name{
+                    color: gray;
+                    font-size: 15px;
+                    padding-top: 10px;
+                    padding-bottom: 10px;
+                }
+
+                .skill-bar{
+                    height: 12px;
+                    background-color: gray;
+                    border-radius: 5px;
+                }
+
+                .skill-progress{
+                    background-color: blue;
+                    border-radius: 5px;
+                    height: 12px;
+                }
+
+                .project-card{
+                    width: 300px;
+                    background-color: gray;
+                    border-radius: 8px;
+                    overflow: hidden;
+                }
+
+                .project-image-div{
+                    height: 200px;
+                }
+                
+                .project-image{
+                    width: 100%;
+                }
+           
+           .projects-grid{
+            padding: 50px;
+           }  
+
+           .project-info{
+            padding: 15%;
+           }
+
+           .card-btn{
+            background-color:blue;
+            padding: 8px;
+            border-radius: 5px;
+            border-style: none;
+            color: white;
+            margin-top: 20px;
+             }
+
+            .projects-grid{
+             display: flex;
+             justify-content: center;
+             gap: 35px;
+             color: black;
+             
+            }
+
+                          .contact-container {
+                display: flex;
+                justify-content: space-between;
+                padding-left: 70px;
+                padding-right: 75px;
+            }
+
+            .get-in-touch{
+                font-weight: bold;
+                color: blue;
+            }
+
+            .contact-item{
+                margin-top: 25px;
+                font-size: 15px;
+            }
+
+            .follow.me{
+                font-weight: bolder;
+                margin-top: 30px;
+                color: blue;
+            }
+
+            .social-links-wrapper{
+                color: blue;
+                display: flex;
+                gap: 15px;
+                margin-top: 10px;
+            }
+
+            .social-link{
+                color: blue;
+                background-color: rgb(250,0,255);
+                padding: 5px;
+                border-radius: 5px;
+                font-size: 15px;
+                font-style: italic;
+                font-weight: normal;
+            }
+
+            footer{
+                background-color: blue;
+                color: #fff;
+                text-align: center;
+                padding-bottom:20px;
+                padding-top: 25px;
+                margin-top: 30px;
+            }
+
+            .form-group{
+               display: flex;
+               flex-direction: column;
+            }
+
+            input{
+                width: 350px;
+                height: 30px;
+                margin-top: 10px;
+            }
+
+            textarea{
+                width: 400;
+                height: 100px;
+            }
+            .hero-image img:hover{
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.619);
+            }
+              
+
+            /* ===== Modal Background ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  animation: fadeIn 0.3s ease;
+}
+
+/* ===== Modal Content ===== */
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 420px;
+  padding: 25px;
+  border-radius: 10px;
+  margin: 12% auto;
+  animation: slideDown 0.4s ease;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-40px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== Buttons ===== */
+.btn {
+  padding: 10px 15px;
+  border: none;
+  margin: 5px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.close-btn {
+  background: #444;
+  color: white;
+}
+
+.confirm-btn {
+  background: green;
+  color: white;
+}
+
+.cancel-btn {
+  background: red;
+  color: white;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== Button to Open Modal ===== -->
+<button onclick="openModal()" class="btn">Open My Info</button>
+
+<!-- ===== Modal Structure ===== -->
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    
+    <h2>About Me</h2>
+    <p>
+     Name:<marquee Daniel C. Wilson></marquee> <br>
+      Profession: Programmer Website Designer <br>
+      Skills: Master in Css and Html <br>
+      Passion: Have a passion of becoming Excellent website designer.
+    </p>
+    
+    <hr>
+
+    <p style="font-weight:bold; color:#333;">
+      Are you sure you want to submit this form?
+    </p>
+
+    <button class="btn confirm-btn" onclick="confirmAction()">Confirm</button>
+    <button class="btn cancel-btn" onclick="closeModal()">Cancel</button>
+
+    <br><br>
+    <button class="btn close-btn" onclick="closeModal()">Close</button>
+
+  </div>
+</div>
+
+<script>
+/* =============================
+   OPEN MODAL
+============================= */
+function openModal() {
+  document.getElementById("myModal").style.display = "block";
+}
+
+/* =============================
+   CLOSE MODAL
+============================= */
+function closeModal() {
+  document.getElementById("myModal").style.display = "none";
+}
+
+/* =============================
+   CONFIRM SUBMISSION
+============================= */
+function confirmAction() {
+  alert("Form submitted successfully!");
+  closeModal();
+}
+</script>
+
+</body>
+</html>
+
+
+            
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">Daniel Wilson</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+     
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Hi, I'm Daniel C. Wilson</h1>
+                <h2 class="hero-skill"> Have knowldge on Html and CSS</h2>
+                <p class="hero-description"> I can build a good website on html and Css in responsive way. 
+                     </p>
+                <div class="hero-buttons">
+                    <button  class="btn">View My Work</button>
+                    <button class="btn btn-outline">Contact Me</button>
+                </div>
+            </div>
+            <div class="hero-image">
+               <a href="#contact"><img src=""></a> 
+            </div>
+        </div>
+    </section>
+    
+    <section class="section" id="about">
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h3 class="about-text-heading">Who I Am</h3>
+                <p>. Daniel C. Wilson is my name and I live Monrovia, Liberia. I'm passionate in learning more about Program. .</p>
+                <P>I want to have more knowledge in Programing, To become a Excellent website Developer</P>
+                
+                
+            </div>
+            <div class="skills">
+                <h3>My Skills</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Graphic Design</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Portfoilo</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Web Development</span>
+                        <span>40%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>HTML/CSS Designer</span>
+                        <span>70%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 89%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section" id="projects">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                
+                <div class="project-info">
+                    <h3></h3>
+                    <p> Programmer .</p>
+                    <div class="project-tags">
+                        
+                    </div>
+                    <button class="card-btn">View Project</button>
+                </div>
+            </div>
+            <div class="project-card">
+                
+                <div class="project-info">
+                    <h3>Portfoilo</h3>
+                    <p>I have build a personal portfoilo for myself.</p>
+                    <div class="project-tags">
+                        
+                    </div>
+                    <button class="card-btn">View Project</button>
+                </div>
+            </div>
+            <div class="project-card">
+                    
+                </div>
+                <div class="project-info">
+                    <h3>Web Development`</h3>
+                    <p>I have a  HTML and CSS experience  with a little of JavaScript in web development.
+                    </p>
+                    <div class="project-tags">
+                        
+                      <button class="card-btn">View Project</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section" id="contact">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                
+                        <span>danieljallah234@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>📱</i>
+                        <span>+231 (775)534973 </span>
+                    </div>
+                    <div class="contact-item">
+                        <i>🏠</i>
+                        <span>Monrovia, Liberia </span>
+                    </div>
+                </div>
+                <h3>Follow Me</h3>
+                <div class="social-links">
+                    <a href="#">GitHub</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form>
+                   
+                    <div class="form-group">
+                        <label for="message">Are you sure you want to submit this form.</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Confirm submission</button>
+                </form>
+            </div>
+        </div>
+
+         <div class="form-group">
+                        <label for="message">Are you sure you want to submit this form.</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Cancel submission.</button>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 Wilson Daniel.</p>
+    </footer>
+</body>
+</html>
